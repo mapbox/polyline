@@ -23,6 +23,13 @@ test('polyline', function(t) {
     };
 
     t.test('#decode()', function(t) {
+        t.test('rejects incomplete coordinate pairs', function(t) {
+            t.throws(function() { polyline.decode('?'); }, /truncated/i);
+            t.throws(function() { polyline.decode('??_'); }, /truncated/i);
+            t.throws(function() { polyline.decode('?_'); }, /truncated/i);
+            t.end();
+        });
+
         t.test('decodes an empty Array', function(t) {
             t.deepEqual(polyline.decode(''), []);
             t.end();

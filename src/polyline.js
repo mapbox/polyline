@@ -82,6 +82,10 @@ polyline.decode = function(str, precision) {
             shift *= 32;
         } while (byte >= 0x20);
 
+        if (index > str.length) {
+            throw new Error('Truncated polyline coordinate');
+        }
+
         longitude_change = (result & 1) ? ((-result - 1) / 2) : (result / 2);
 
         lat += latitude_change;
